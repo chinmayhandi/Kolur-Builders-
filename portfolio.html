@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Kolur Builders</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            padding: 150px 5% 80px;
+            text-align: center;
+            background: linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.9)), url('images/hero.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .page-header h1,
+        .page-header p {
+            color: var(--text-light);
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: var(--header-font);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--text-light);
+            border-color: var(--primary);
+        }
+
+        .portfolio-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 6px;
+            cursor: zoom-in;
+            aspect-ratio: 4/3;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 25, 47, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay h4 {
+            color: var(--accent);
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .portfolio-overlay p {
+            color: var(--text-light);
+            margin: 0;
+            font-size: 0.9rem;
+            transform: translateY(20px);
+            transition: transform 0.3s 0.1s;
+        }
+
+        .portfolio-item:hover .portfolio-overlay h4,
+        .portfolio-item:hover .portfolio-overlay p {
+            transform: translateY(0);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 4px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+            <img src="images/KB%20logo.jpeg" alt="Kolur Builders Logo" style="height: 45px; width: auto; object-fit: contain;">
+            <span><span class="gold-text">Kolur</span> Builders</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <header class="page-header animate-on-scroll is-visible">
+        <h1>Our <span class="gold-text">Portfolio</span></h1>
+        <p>A showcase of our finest constructions and premium designs.</p>
+    </header>
+
+    <section class="section">
+        <!-- Filters -->
+        <div class="filter-container animate-on-scroll">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="2d">2D Plans</button>
+            <button class="filter-btn" data-filter="interior">Interior</button>
+            <button class="filter-btn" data-filter="3d">3D Designs</button>
+            <button class="filter-btn" data-filter="elevations">Elevations</button>
+        </div>
+
+        <!-- 30+ Portfolio Items via Grid -->
+        <div class="portfolio-gallery" id="gallery">
+            <!-- Items injected by JS for brevity and demonstrating 30+ items elegantly -->
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <img src="" alt="Popup Image" id="lightbox-img">
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <img src="images/KB%20logo.jpeg" alt="Kolur Builders Logo" style="height: 45px; width: auto; object-fit: contain;">
+                    <span><span class="gold-text">Kolur</span> Builders</span>
+                </h3>
+                <p style="color: var(--gray);">Premium Construction & Design Solutions. We Build with Integrity, Design
+                    with Passion.</p>
+            </div>
+            <div class="footer-col" id="contact">
+                <h4 style="color: var(--light); margin-bottom: 20px;">Contact</h4>
+                <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> contact@kolurbuilders.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Kolur Builders. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+    <script src="script.js"></script>
+    <script>
+        // =========================================================
+        // 📸 HOW TO UPLOAD NEW PHOTOS TO YOUR PORTFOLIO:
+        // 1. Put your new image files (e.g., 'my_new_photo.jpg') into the "images" folder.
+        // 2. Add a new line to the 'categories' list below.
+        //    Format: { id: 'category_name', name: 'Project Title', img: 'your_image_name.jpg' }
+        //    Categories can be: '2d', 'interior', '3d', 'elevations'
+        // =========================================================
+
+        const categories = [
+            // Add your real photos here!
+            { id: '2d', name: '2D Plan', img: 'portfolio_5.png' },
+            { id: 'interior', name: 'Premium Interior', img: 'portfolio_2.png' },
+            { id: 'interior', name: 'Minimalist Lounge', img: 'portfolio_4.png' },
+            { id: '3d', name: '3D Render', img: 'portfolio_3.png' },
+            { id: 'elevations', name: 'Modern Elevation', img: 'portfolio_1.png' },
+            { id: 'elevations', name: 'Villa Estate', img: 'portfolio_6.png' }
+            // Example: { id: 'interior', name: 'Luxury Kitchen', img: 'kitchen.jpg' }
+        ];
+
+        const gallery = document.getElementById('gallery');
+        let html = '';
+        // Loop through your list exactly one time (No repeating!)
+        for (let i = 0; i < categories.length; i++) {
+            let cat = categories[i];
+            html += `
+            <div class="portfolio-item animate-on-scroll" data-category="${cat.id}">
+                <div class="portfolio-img"><img src="images/${cat.img}" alt="${cat.name}"></div>
+                <div class="portfolio-overlay">
+                    <h4>${cat.name}</h4>
+                    <p>${cat.id.toUpperCase()}</p>
+                </div>
+            </div>`;
+        }
+        gallery.innerHTML = html;
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.getElementById('lightbox-close');
+
+        // We delegate the click event since items are dynamically added
+        gallery.addEventListener('click', (e) => {
+            const item = e.target.closest('.portfolio-item');
+            if (item) {
+                const imgSrc = item.querySelector('img').src;
+                lightboxImg.src = imgSrc;
+                lightbox.classList.add('active');
+            }
+        });
+
+        closeBtn.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target !== lightboxImg) {
+                lightbox.classList.remove('active');
+            }
+        });
+
+        // Portfolio Filtering logic specific to portfolio.html
+        // (script.js already has this but since we dynamically loaded items, 
+        // we recreate the node list here to ensure they bind correctly if script.js loads purely on DOMContentLoaded)
+        const filterBtns2 = document.querySelectorAll('.filter-btn');
+        filterBtns2.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns2.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filterValue = btn.getAttribute('data-filter');
+                const items = document.querySelectorAll('.portfolio-item');
+
+                items.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => { item.style.display = 'none'; }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
