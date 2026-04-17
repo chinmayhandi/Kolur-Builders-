@@ -400,7 +400,10 @@ footer {
 
   .navbar {
     padding: 15px 5%;
-    position: fixed;
+  }
+
+  .hero {
+    background-attachment: scroll; /* Fixes position:fixed bug on mobile browsers */
   }
 
   .hero-content h1 {
